@@ -1,30 +1,52 @@
-# React + TypeScript + Vite
+# Contacts Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fast, keyboard-friendly address book built with React, TypeScript, Vite and Tailwind CSS. Sign in, organise contacts into groups, pin favourites, search and sort instantly, and (as an admin) manage users and roles.
 
-Currently, two official plugins are available:
+## Live demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+**https://contacts-manager.vercel.app**
 
-## Expanding the ESLint configuration
+The hosted demo runs in **demo mode**: a typed, client-side data layer backed by `localStorage` stands in for the Express/MongoDB backend, so everything works in the browser without a server. Use **Continue as demo user** / **Continue as demo admin**, or sign in with any email and password. The "Reset demo data" button in the sidebar restores the sample contacts.
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+Keyboard shortcuts: `/` focuses search, `N` opens the new-contact dialog, `Esc` closes dialogs.
 
-- Configure the top-level `parserOptions` property like this:
+### Run locally
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-check + production build into dist/
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+### Using the real backend
+
+The API client in `src/lib/http-api.ts` targets the companion repo
+[MERN-TS-Contact-manager--backend](https://github.com/humuraelvin/MERN-TS-Contact-manager--backend).
+Copy `.env.example` to `.env` and set:
+
+```
+VITE_DEMO_MODE=false
+VITE_API_URL=http://localhost:5050
+```
+
+## Features
+
+- Register / login (JWT-style sessions) with a demo login that needs no server
+- Contacts CRUD with validation, favourites, groups (Family, Friends, Work, Clients, Other), notes
+- Instant search across name, email, phone, company and notes; sort by name, recency or company
+- Role-based access: admins see every user's contacts and can promote, demote or remove users
+- Light and dark themes, responsive layout (list + detail panel on desktop, stacked on mobile)
+- Accessible dialogs (focus trap, `Esc` to close), keyboard shortcuts, empty and loading states
+
+## Project structure
+
+```
+src/
+  lib/        types, config, API contract, demo (localStorage) + HTTP implementations, auth/contacts/theme contexts
+  components/ Avatar, Sidebar, Topbar, ContactList, ContactDetail, ContactForm, UI primitives
+  pages/      AuthPage (login/register), ContactsPage (app shell), AdminPage (users & roles)
+```
+
+## Stack
+
+React 18 · TypeScript · Vite 5 · Tailwind CSS 3 · react-router 6 · lucide-react · axios · react-hot-toast
