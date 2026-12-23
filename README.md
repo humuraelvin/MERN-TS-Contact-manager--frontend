@@ -4,7 +4,7 @@ A fast, keyboard-friendly address book built with React, TypeScript, Vite and Ta
 
 ## Live demo
 
-**https://contacts-manager.vercel.app**
+**https://contacts-manager-virid.vercel.app**
 
 The hosted demo runs in **demo mode**: a typed, client-side data layer backed by `localStorage` stands in for the Express/MongoDB backend, so everything works in the browser without a server. Use **Continue as demo user** / **Continue as demo admin**, or sign in with any email and password. The "Reset demo data" button in the sidebar restores the sample contacts.
 
